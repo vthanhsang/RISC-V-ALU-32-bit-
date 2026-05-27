@@ -7,7 +7,7 @@ using namespace std;
 
 int main() {
 
-    ifstream infile("../test.txt");
+    ifstream infile("D:/TKESO/Iverilog/RISC-V/test.txt");
 
     if (!infile.is_open()) {
         cout << "Cannot open test.txt\n";

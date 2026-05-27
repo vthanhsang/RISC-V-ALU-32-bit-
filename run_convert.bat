@@ -8,14 +8,14 @@ D:\risc-v-toolchain\xpack-riscv-none-elf-gcc-15.2.0-1\bin\riscv-none-elf-gcc.exe
 -nostdlib ^
 -Ttext=0x0 ^
 .\testr.s ^
--o .\program.elf
+-o .\Compile\program.elf
 
 echo Generating raw mem...
 
 D:\risc-v-toolchain\xpack-riscv-none-elf-gcc-15.2.0-1\bin\riscv-none-elf-objcopy.exe ^
 -O verilog ^
-.\program.elf ^
-.\raw.mem
+.\Compile\program.elf ^
+.\Compile\raw.mem
 
 echo Converting mem...
 .\Compile\convert.exe

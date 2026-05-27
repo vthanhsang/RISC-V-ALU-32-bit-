@@ -1,27 +1,24 @@
-module alu(
-    input [31:0] a,
-    input [31:0] b,
-    input [3:0] alu_op,
-    output reg [31:0] result,
-    output zero
+module ALU (
+    input  [31:0] A,
+    input  [31:0] B,
+    input  [3:0]  ALUControl,
+    output reg [31:0] Result,
+    output        Zero
 );
-
-always @(*) begin
-    case (alu_op)
-        4'b0000: result = a + b; // ADD
-        4'b0001: result = a - b; // SUB
-        4'b0010: result = a & b; // AND
-        4'b0011: result = a | b; // OR
-        4'b0100: result = a ^ b; // XOR
-
-        4'b0101: result = a << b[4:0]; // SLL
-        4'b0110: result = a >> b[4:0]; // SRL
-        4'b0111: result = ($signed(a) < $signed(b)) ? 32'd1 : 32'd0; // SLT
-
-        default: result = 0;
-    endcase
-end
-
-assign zero = (result == 0);
-
+    assign Zero = (Result == 32'b0);
+    always @(*) begin
+        case (ALUControl)
+            4'b0000: Result = A + B;
+            4'b0001: Result = A - B;
+            4'b0010: Result = A << B[4:0];
+            4'b0011: Result = ($signed(A) < $signed(B)) ? 32'd1 : 32'd0;
+            4'b0100: Result = (A < B) ? 32'd1 : 32'd0;
+            4'b0101: Result = A ^ B;
+            4'b0110: Result = A >> B[4:0];
+            4'b0111: Result = $signed(A) >>> B[4:0];
+            4'b1000: Result = A | B;
+            4'b1001: Result = A & B;
+            default: Result = 32'd0;
+        endcase
+    end
 endmodule

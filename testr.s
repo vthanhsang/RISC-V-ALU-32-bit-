@@ -9,4 +9,6 @@ _start:
     or   x6, x1, x2        # x6 = 30
     xor  x7, x1, x2        # x7 = 30
     slt  x8, x1, x2        # x8 = 1
+    addi x9, x0, 1
+    sll  x10, x1, x9
     nop
