@@ -13,6 +13,20 @@ module tb_riscv;
     wire [31:0] WriteData_out;
     wire [31:0] Instr_out;
 
+
+    wire RegWrite_out;
+    wire [4:0] rd_out;
+
+    wire [31:0] x1_out;
+    wire [31:0] x2_out;
+    wire [31:0] x3_out;  
+    wire [31:0] x4_out;
+    wire [31:0] x5_out;
+    wire [31:0] x6_out; 
+    wire [31:0] x7_out;
+    wire [31:0] x8_out;
+    wire [31:0] x9_out; 
+    wire [31:0] x10_out;
     // =========================================================
     // Instantiate CPU
     // =========================================================
@@ -22,7 +36,21 @@ module tb_riscv;
         .PC_out(PC_out),
         .ALUResult_out(ALUResult_out),
         .WriteData_out(WriteData_out),
-        .Instr_out(Instr_out)
+        .Instr_out(Instr_out),
+
+        .RegWrite_out(RegWrite_out),
+        .rd_out(rd_out),
+        .x1_out(x1_out),
+        .x2_out(x2_out),
+        .x3_out(x3_out),
+        .x4_out(x4_out),
+        .x5_out(x5_out),
+        .x6_out(x6_out),
+        .x7_out(x7_out),
+        .x8_out(x8_out),
+        .x9_out(x9_out),
+        .x10_out(x10_out)
+
     );
 
     // =========================================================

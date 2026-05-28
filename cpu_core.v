@@ -4,7 +4,22 @@ module cpu_core (
     output wire [31:0] PC_out,
     output wire [31:0] ALUResult_out,
     output wire [31:0] WriteData_out,
-    output wire [31:0] Instr_out
+    output wire [31:0] Instr_out,
+
+     // debug
+    output wire RegWrite_out,
+    output wire [4:0] rd_out,
+
+    output wire [31:0] x1_out,
+    output wire [31:0] x2_out,
+    output wire [31:0] x3_out,
+    output wire [31:0] x4_out,
+    output wire [31:0] x5_out,
+    output wire [31:0] x6_out,
+    output wire [31:0] x7_out,
+    output wire [31:0] x8_out,
+    output wire [31:0] x9_out,
+    output wire [31:0] x10_out
 );
     wire [31:0] instr, ReadData, ALUResult, PC, WriteData;
     wire RegWrite, ALUSrc, MemWrite, isJALR, isJAL, isBEQ, Zero;
@@ -41,5 +56,20 @@ module cpu_core (
     assign ALUResult_out  = ALUResult;
     assign WriteData_out  = WriteData;
     assign Instr_out      = instr;
+
+    // debug
+    assign RegWrite_out = RegWrite;
+    assign rd_out       = instr[11:7];
+
+    assign x1_out  = dp.rf.rf[1];
+    assign x2_out  = dp.rf.rf[2];
+    assign x3_out  = dp.rf.rf[3];
+    assign x4_out  = dp.rf.rf[4];
+    assign x5_out  = dp.rf.rf[5];
+    assign x6_out  = dp.rf.rf[6];
+    assign x7_out  = dp.rf.rf[7];
+    assign x8_out  = dp.rf.rf[8];
+    assign x9_out  = dp.rf.rf[9];
+    assign x10_out = dp.rf.rf[10];
 endmodule
  
